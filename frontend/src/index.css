@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    
+    --card: rgba(255, 255, 255, 0.7);
+    --card-foreground: #0f172a;
+    
+    --border: rgba(0, 0, 0, 0.1);
+    
+    --primary: #6366f1;
+    --primary-foreground: #ffffff;
+    
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+  }
+
+  .dark {
+    --background: #09090b;
+    --foreground: #f8fafc;
+    
+    --card: rgba(255, 255, 255, 0.03);
+    --card-foreground: #f8fafc;
+    
+    --border: rgba(255, 255, 255, 0.08);
+    
+    --primary: #818cf8;
+    --primary-foreground: #ffffff;
+    
+    --muted: rgba(255, 255, 255, 0.05);
+    --muted-foreground: #94a3b8;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image: radial-gradient(circle at top center, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.1) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-black/30 backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-glass rounded-2xl transition-all duration-300;
+  }
+  
+  .glass-input {
+    @apply w-full bg-slate-50/50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all backdrop-blur-md;
+  }
+  
+  .glass-button {
+    @apply inline-flex items-center justify-center rounded-xl font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2;
+  }
+  
+  .glass-button-primary {
+    @apply bg-indigo-500 text-white hover:bg-indigo-600 shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] border border-indigo-500/20 backdrop-blur-sm;
+  }
+  
+  .glass-button-secondary {
+    @apply bg-slate-100 dark:bg-white/5 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 backdrop-blur-sm;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-600;
+}
+
+/* D3 Tree Custom Styles */
+.rd3t-node {
+  cursor: pointer;
+}
+.rd3t-label__title {
+  @apply fill-slate-900 dark:fill-white text-sm font-semibold !important;
+}
+.rd3t-link {
+  @apply stroke-slate-300 dark:stroke-slate-700 !important;
+  stroke-width: 2px;
+}
